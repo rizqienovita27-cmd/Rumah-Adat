@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Rumah Adat Nusantara</title>
+    <!-- Tailwind CSS for modern aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for interactive icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            background-image: radial-gradient(circle at top left, #1e293b, #0f172a);
+        }
+        /* Custom scrollbar styling for left panel content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, 0.3); /* Amber 500 */
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.5);
+        }
+        /* 16:9 Responsive Container Wrapper */
+        .aspect-16-9 {
+            aspect-ratio: 16 / 9;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 overflow-x-hidden">
+
+<div class="w-full max-w-[1400px] aspect-16-9 bg-slate-900 rounded-3xl shadow-2xl border border-slate-800 flex flex-col overflow-hidden relative">
+    
+    <!-- Top Header Navigation Bar (Includes School Brand and Teacher Identity) -->
+    <header class="h-16 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 px-6 flex items-center justify-between z-10">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-amber-500 to-amber-600 p-2 rounded-xl text-slate-950 shadow-lg shadow-amber-500/20">
+                <i class="fa-solid fa-hotel text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-white font-extrabold text-base tracking-wide flex items-center gap-2">
+                    RUMAH ADAT NUSANTARA
+                    <span class="bg-amber-500/10 text-amber-400 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/20">KELAS X FASE E</span>
+                </h1>
+                <p class="text-[11px] text-slate-400">SMAN 5 Surabaya &bull; Geografi / Sosiologi Kebudayaan</p>
+            </div>
+        </div>
+        
+        <!-- Teacher Profile & Quick Identity Card -->
+        <div class="flex items-center space-x-3 bg-slate-900/80 px-4 py-1.5 rounded-2xl border border-slate-800">
+            <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 border border-amber-500/30">
+                <i class="fa-solid fa-user-tie text-sm"></i>
+            </div>
+            <div class="text-right">
+                <p class="text-[10px] text-slate-400 leading-none">Penyusun</p>
+                <p class="text-xs text-white font-semibold leading-tight mt-0.5">Rizqie Novita Sari, S. Pd</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden">
+        
+        <!-- ================= LEFT HALF PANEL (Features & Materials) ================= -->
+        <section class="w-1/2 flex flex-col bg-slate-900/50 border-r border-slate-800 relative z-10 h-full">
+            
+            <!-- Sub-Navigation Menu Tabs -->
+            <div class="flex border-b border-slate-800/80 bg-slate-950/40 p-2 gap-2">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Tujuan Pembelajaran
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-book-open"></i>
+                    Uraian Materi
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-square-poll-horizontal"></i>
+                    Evaluasi Kuis
+                </button>
+            </div>
+
+            <!-- Content Container (Scrollable internally) -->
+            <div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+
+                <!-- Tab Content: Tujuan Pembelajaran -->
+                <div id="content-tujuan" class="space-y-5 animate-fadeIn">
+                    <div class="bg-gradient-to-r from-slate-800 to-slate-900 p-5 rounded-2xl border border-slate-800 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl"></div>
+                        <h3 class="text-amber-400 text-sm font-bold uppercase tracking-wider mb-2">Fokus Pembelajaran Utama</h3>
+                        <p class="text-slate-200 text-sm leading-relaxed font-semibold">
+                            Menganalisis kearifan lokal arsitektur tradisional serta hubungannya dengan adaptasi bencana dan pelestarian lingkungan hidup di Indonesia.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1">Target Capaian Fase E</h4>
+                        
+                        <!-- Goal Item 1 -->
+                        <div class="flex items-start space-x-3 bg-slate-950/40 p-3.5 rounded-xl border border-slate-800/60 hover:border-slate-700 transition duration-200">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik mampu mengidentifikasi karakteristik khas struktur bangunan rumah adat di berbagai wilayah nusantara berdasarkan kondisi geografis.
+                            </p>
+                        </div>
+                        
+                        <!-- Goal Item 2 -->
+                        <div class="flex items-start space-x-3 bg-slate-950/40 p-3.5 rounded-xl border border-slate-800/60 hover:border-slate-700 transition duration-200">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik terampil menganalisis kearifan lokal rancangan tahan gempa pada sambungan kayu tradisional pasak tanpa paku baja.
+                            </p>
+                        </div>
+
+                        <!-- Goal Item 3 -->
+                        <div class="flex items-start space-x-3 bg-slate-950/40 p-3.5 rounded-xl border border-slate-800/60 hover:border-slate-700 transition duration-200">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">3</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik dapat mengintegrasikan nilai sosiologis kehidupan gotong royong dan keselarasan alam (seperti Tri Hita Karana) dengan pemanfaatan ruang rumah tradisional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-950/30 border border-blue-900/30 p-4 rounded-xl flex items-center space-x-3">
+                        <i class="fa-solid fa-lightbulb text-blue-400 text-lg"></i>
+                        <p class="text-[11px] text-blue-300 leading-normal">
+                            <strong>Petunjuk Interaksi:</strong> Gunakan panel kanan untuk memutar, memperbesar, serta mengamati detail struktur Rumah Tradisional secara 3D demi membantumu mempermudah pengisian evaluasi!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Uraian Materi -->
+                <div id="content-materi" class="hidden space-y-4 animate-fadeIn">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-white text-sm font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-amber-400"></i>
+                            Katalog Arsitektur Nusantara
+                        </h3>
+                        <span class="text-[10px] text-slate-400">Pilih rumah adat untuk ringkasan materi:</span>
+                    </div>
+
+                    <!-- Material Tabs / List selectors -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="selectMateri('joglo')" id="mbtn-joglo" class="py-2 px-2 bg-amber-500 text-slate-950 text-xs font-semibold rounded-xl transition duration-200 border border-transparent shadow-sm">
+                            Rumah Joglo
+                        </button>
+                        <button onclick="selectMateri('gadang')" id="mbtn-gadang" class="py-2 px-2 bg-slate-950/40 text-slate-300 text-xs font-semibold rounded-xl transition duration-200 border border-slate-800 hover:border-slate-700">
+                            Rumah Gadang
+                        </button>
+                        <button onclick="selectMateri('tongkonan')" id="mbtn-tongkonan" class="py-2 px-2 bg-slate-950/40 text-slate-300 text-xs font-semibold rounded-xl transition duration-200 border border-slate-800 hover:border-slate-700">
+                            Tongkonan
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Material Content Card -->
+                    <div id="materi-display" class="bg-slate-950/40 border border-slate-800/80 p-5 rounded-2xl space-y-3.5 min-h-[220px]">
+                        <!-- Content loaded by JS based on selection -->
+                    </div>
+                </div>
+
+                <!-- Tab Content: Evaluasi (10 Questions, A-E options) -->
+                <div id="content-evaluasi" class="hidden space-y-4 animate-fadeIn">
+                    <!-- Quiz Progress Indicator -->
+                    <div class="flex justify-between items-center bg-slate-950/40 px-4 py-2 rounded-xl border border-slate-800/60">
+                        <span class="text-[11px] font-bold text-slate-400">Progres Kuis: <span id="quiz-num-indicator" class="text-amber-400">1</span>/10 Soal</span>
+                        <div class="w-32 bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card Container -->
+                    <div id="question-card" class="bg-slate-950/40 border border-slate-800 p-5 rounded-2xl space-y-4 min-h-[280px]">
+                        <p id="question-text" class="text-xs text-white leading-relaxed font-semibold">
+                            <!-- JS Inject -->
+                        </p>
+                        
+                        <!-- 5 Options Container -->
+                        <div class="space-y-2" id="options-container">
+                            <!-- JS Inject -->
+                        </div>
+                    </div>
+
+                    <!-- Quiz Navigation and Submit -->
+                    <div class="flex justify-between items-center pt-2">
+                        <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition disabled:opacity-30 disabled:pointer-events-none">
+                            <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button onclick="nextQuestion()" id="btn-next" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl flex items-center gap-1.5 transition">
+                            Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Hidden score dashboard initially -->
+                    <div id="quiz-result-board" class="hidden bg-gradient-to-tr from-slate-950 via-slate-950 to-slate-900 border border-amber-500/20 p-6 rounded-2xl space-y-4 text-center">
+                        <div class="w-16 h-16 rounded-full bg-amber-500/10 border-2 border-amber-500 flex items-center justify-center mx-auto text-amber-400 text-2xl animate-pulse">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Ujian Evaluasi Selesai!</h4>
+                            <p class="text-[10px] text-slate-400 mt-1">Sertifikat Belajar Digital &bull; SMAN 5 Surabaya</p>
+                        </div>
+                        <div class="text-3xl font-extrabold text-amber-400" id="final-score">
+                            0 / 100
+                        </div>
+                        <p id="score-feedback" class="text-xs text-slate-300 px-4 leading-normal">
+                            <!-- Custom feedback message -->
+                        </p>
+                        <button onclick="resetQuiz()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition w-full">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Left Panel Footer -->
+            <footer class="h-10 bg-slate-950/60 border-t border-slate-800 px-5 flex items-center justify-between text-[10px] text-slate-400 shrink-0">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Modul Terintegrasi
+                </span>
+                <span>Fase E - Geografi Kebudayaan</span>
+            </footer>
+        </section>
+
+        <!-- ================= RIGHT HALF PANEL (3D/AR Simulation IFrame Content) ================= -->
+        <section class="w-1/2 bg-slate-950 relative h-full flex flex-col">
+            <!-- Overlay Info/Instruction Card for 3D Viewer -->
+            <div class="absolute top-4 left-4 z-20 bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-slate-800 shadow-xl max-w-xs pointer-events-none">
+                <div class="flex items-center space-x-2">
+                    <div class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></div>
+                    <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest">Simulator 3D / AR Aktif</span>
+                </div>
+                <h4 class="text-xs text-white font-bold mt-1">Interaksi Konstruksi Kayu</h4>
+                <p class="text-[9px] text-slate-400 mt-0.5 leading-normal">Klik-seret mouse untuk rotasi. Gunakan roda mouse untuk pembesaran. Klik ikon AR untuk memindai ke ponsel pintar Anda.</p>
+            </div>
+
+            <!-- Assemblr Edu Live 3D IFrame Embedding Area -->
+            <div class="flex-1 w-full h-full relative">
+                <iframe 
+                    src="https://viewer.assemblrworld.com/Embed/-vQPUKJYXRbSQrysi7H9" 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowfullscreen 
+                    class="w-full h-full border-0 absolute inset-0 bg-slate-950"
+                    title="Assemblr Edu 3D Traditional House Simulation">
+                </iframe>
+            </div>
+
+            <!-- Iframe Footer Control Bar -->
+            <div class="h-10 bg-slate-950 border-t border-slate-800/80 px-4 flex items-center justify-between text-[10px] text-slate-400 z-10">
+                <span><i class="fa-solid fa-cube text-amber-500 mr-1"></i> Arsitektur 3D Assemblr Edu</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-expand mr-1 text-slate-400"></i> Fullscreen tersedia di pojok kanan embed</span>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Global State management
+    let activeTab = 'tujuan';
+    let currentMateri = 'joglo';
+    let currentQuestionIdx = 0;
+    
+    // Evaluasi 10 Questions Array with 5 Options each (A-E)
+    const questions = [
+        {
+            text: "1. Konstruksi rumah adat nusantara umumnya tahan terhadap guncangan gempa tektonik karena menggunakan sistem...",
+            options: [
+                "A. Pondasi semen cor beton bertulang",
+                "B. Sambungan pasak kayu tanpa paku logam besi",
+                "C. Dinding batu bata tebal dengan perekat semen portland",
+                "D. Pilar besi baja struktural yang tertanam jauh di dalam tanah",
+                "E. Rangka atap asbes bergelombang tipis"
+            ],
+            correct: 1, // B
+            explanation: "Sistem pasak kayu tradisional tanpa paku logam memungkinkan struktur memiliki fleksibilitas tinggi untuk bergoyang saat gempa tanpa mengalami keruntuhan struktural."
+        },
+        {
+            text: "2. Apa ciri khas utama dan nilai estetika dari struktur atap Rumah Gadang di wilayah Sumatera Barat?",
+            options: [
+                "A. Berbentuk kubah melingkar berpola geometris",
+                "B. Berbentuk limas bertingkat berundak delapan",
+                "C. Berbentuk melengkung tajam menyerupai tanduk kerbau (Gonjong)",
+                "D. Berbentuk kerucut tinggi dari anyaman jerami padat",
+                "E. Berbentuk datar tanpa kemiringan bertekanan rendah"
+            ],
+            correct: 2, // C
+            explanation: "Atap Gonjong melengkung tajam menyerupai tanduk kerbau sebagai simbol kemenangan sosial budaya dan adaptasi mengalirkan air hujan bercurah tinggi."
+        },
+        {
+            text: "3. Mengapa Rumah Honai dari Papua didesain berbentuk bulat, beratap rendah dari jerami tebal, serta dirancang tanpa jendela?",
+            options: [
+                "A. Meminimalisir pemakaian material bambu lokal yang langka",
+                "B. Mempersulit masuknya cahaya matahari terik siang hari",
+                "C. Mempermudah pemindahan struktur bangunan jika hidup berpindah (nomaden)",
+                "D. Mempertahankan panas ruangan dari suhu dingin ekstrem pegunungan Papua",
+                "E. Mencegah ancaman badai laut tropis dari pesisir selatan"
+            ],
+            correct: 3, // D
+            explanation: "Bentuk bulat dan dinding tanpa jendela menahan kehangatan api unggun (Sumbu) di dalam rumah untuk menangkal udara pegunungan yang sangat dingin."
+        },
+        {
+            text: "4. Di bagian depan Rumah Adat Joglo (Jawa Tengah) terdapat ruang lapang terbuka yang disebut Pendopo. Fungsi utama dari struktur spasial ini adalah...",
+            options: [
+                "A. Tempat tidur utama bagi kepala keluarga dan tetua adat",
+                "B. Area dapur utama untuk pengasapan makanan tradisional",
+                "C. Tempat menerima tamu publik, musyawarah komunal, serta pagelaran kesenian",
+                "D. Area tertutup sakral khusus ritual pemujaan arwah leluhur",
+                "E. Ruang lumbung penyimpanan hasil panen padi sawah"
+            ],
+            correct: 2, // C
+            explanation: "Pendopo berorientasi sosial publik tanpa sekat dinding untuk memfasilitasi silahturahmi, musyawarah, dan pementasan seni tradisi."
+        },
+        {
+            text: "5. Pembangunan Rumah Tongkonan (Toraja) selalu diwajibkan menghadap ke arah Utara secara geografis. Filosofi arah hadap tersebut bermakna...",
+            options: [
+                "A. Menghindari paparan langsung hempasan angin topan laut selatan",
+                "B. Menghormati arah datangnya Sang Pencipta dan leluhur (Puya)",
+                "C. Simbol arah matahari tenggelam sebagai lambang kematian abadi",
+                "D. Menyesuaikan posisi jalur transportasi perdagangan trans-Sulawesi",
+                "E. Kiblat khusus penyembahan dewa-dewa kesuburan tanah pegunungan"
+            ],
+            correct: 1, // B
+            explanation: "Utara diidentifikasi sebagai arah mulia tempat bersemayam leluhur agung yang mengalirkan keberkahan hidup bagi masyarakat suku Toraja."
+        },
+        {
+            text: "6. Keberadaan kolong panggung tinggi pada rumah adat tradisional di daerah pesisir atau tepian sungai secara ekologis berfungsi untuk...",
+            options: [
+                "A. Tempat parkir kendaraan dinas keluarga terpandang",
+                "B. Menghindari ancaman banjir air pasang pasut serta gangguan binatang liar",
+                "C. Ruang pemakaman darurat khusus kerabat terdekat keluarga",
+                "D. Meredam pusaran angin puting beliung di padang savana terbuka",
+                "E. Tempat menjemur pakaian saat musim hujan lebat tiba"
+            ],
+            correct: 1, // B
+            explanation: "Konstruksi panggung memisahkan area hunian dari permukaan tanah basah/berair dan serangan satwa liar hutan tropis."
+        },
+        {
+            text: "7. Struktur Rumah Lamin di Kalimantan Timur dihuni oleh puluhan keluarga secara kolektif. Nilai luhur kemasyarakatan yang tecermin adalah...",
+            options: [
+                "A. Adanya diskriminasi pembagian kasta sosial antar penduduk Dayak",
+                "B. Semangat tinggi individualisme untuk perlindungan diri sendiri",
+                "C. Nilai gotong royong, kebersamaan komunal, dan integrasi sosial yang kokoh",
+                "D. Ketidakmampuan ekonomi untuk mendirikan rumah mandiri pribadi",
+                "E. Aturan larangan adat mutlak untuk berpisah dari garis keturunan"
+            ],
+            correct: 2, // C
+            explanation: "Rumah Lamin yang sangat panjang menyatukan kerabat dalam satu atap guna menguatkan gotong royong harian dan pertahanan sosial."
+        },
+        {
+            text: "8. Jumlah tanduk kerbau (Kabongo) yang dipasang berderet vertikal pada tiang depan Rumah Tongkonan menunjukkan...",
+            options: [
+                "A. Jumlah penangkal kekuatan mistis penolak bencana hama tanaman",
+                "B. Sinyal pemancar alami keselamatan wilayah perkampungan",
+                "C. Tingkat kemakmuran, status sosial, dan banyaknya upacara adat pemilik rumah",
+                "D. Simbol batas luas lahan peternakan kerbau milik keluarga besar",
+                "E. Aksesoris pajangan dekoratif tanpa arti budaya khusus"
+            ],
+            correct: 2, // C
+            explanation: "Kabongo merupakan penanda prestise sosial dan kemakmuran keluarga berdasarkan jumlah hewan yang disembelih dalam upacara pemakaman Rambu Solo."
+        },
+        {
+            text: "9. Konsep zonasi pembagian pekarangan rumah tradisional Bali (Natah dan Sanggah) mengadopsi tatanan filosofis keselarasan jagat, yaitu...",
+            options: [
+                "A. Konsep Tri Hita Karana",
+                "B. Semboyan Bhinneka Tunggal Ika",
+                "C. Asas Panca Sila Praja Nusantara",
+                "D. Sistem Astangga Yoga Samadhi",
+                "E. Doktrin kesatuan Tat Twam Asi"
+            ],
+            correct: 0, // A
+            explanation: "Tri Hita Karana menuntut keharmonisan tata letak rumah terhadap sang pencipta (parahyangan), sesama (pawongan), dan lingkungan alam (palemahan)."
+        },
+        {
+            text: "10. Empat pilar kayu utama penyokong atap tengah bersusun pada Rumah Tradisional Joglo dikenal dengan sebutan...",
+            options: [
+                "A. Soko Guru",
+                "B. Blandar tumpangsari",
+                "C. Saka Bentar",
+                "D. Tiang Tuo Melayu",
+                "E. Pasak Pananggap"
+            ],
+            correct: 0, // A
+            explanation: "Soko guru adalah tiang penyangga beban utama struktur tumpang sari penyusun kubah atap dalam Rumah Joglo."
+        }
+    ];
+
+    // User's temporary answers array (-1 means unanswered)
+    let userAnswers = new Array(questions.length).fill(-1);
+
+    const materiData = {
+        joglo: {
+            title: "Rumah Adat Joglo (Jawa Tengah)",
+            origin: "Suku Jawa - Jawa Tengah & Yogyakarta",
+            desc: "Rumah Joglo memiliki karakteristik arsitektur atap berbentuk tajug yang menyerupai gunung. Terdiri dari bagian <strong>Pendopo</strong> di depan yang bersifat terbuka tanpa dinding untuk fungsi sosial, <strong>Pringgitan</strong> untuk pertunjukan wayang kulit, dan <strong>Dalem</strong> sebagai area hunian privat keluarga.",
+            highlight: "Kearifan Lokal: Struktur disangga oleh <strong>Soko Guru</strong> (4 pilar utama) yang menopang konstruksi tumpang sari. Sambungan kayu bersifat elastis fleksibel menahan tarikan gelombang gempa tanpa patah rusak."
+        },
+        gadang: {
+            title: "Rumah Gadang (Sumatera Barat)",
+            origin: "Minangkabau - Sumatera Barat",
+            desc: "Rumah Gadang adalah rumah panggung dengan atap melengkung runcing yang disebut <strong>Gonjong</strong>. Dinding luar terbuat dari anyaman bambu atau kayu berhiaskan ukiran motif flora berpola geometris simetris.",
+            highlight: "Kearifan Lokal: Pondasi rumah tidak tertanam mati di bumi melainkan bertumpu di atas permukaan batu datar. Hal ini membuat bangunan bergoyang mengikuti gempa bumi tanpa merusak pilar struktur utama."
+        },
+        tongkonan: {
+            title: "Rumah Tongkonan (Toraja)",
+            origin: "Suku Toraja - Sulawesi Selatan",
+            desc: "Tongkonan dicirikan oleh atap melengkung menyerupai bentuk perahu leluhur dengan susunan tanduk kerbau (Kabongo) di tiang depan. Rumah ini menghadap ke arah Utara sebagai arah kehidupan dan leluhur.",
+            highlight: "Kearifan Lokal: Menggunakan sistem rakitan pasak kayu jepit tanpa paku baja tunggal pun, menjamin kekuatan elastisitas sambungan saat gempa sering melanda pegunungan berbatuan terjal."
+        }
+    };
+
+    // Initialize application on window load
+    window.onload = function() {
+        switchTab('tujuan');
+        selectMateri('joglo');
+        loadQuestion();
+    }
+
+    function switchTab(tabName) {
+        activeTab = tabName;
+        
+        // Hide all tab contents
+        document.getElementById('content-tujuan').classList.add('hidden');
+        document.getElementById('content-materi').classList.add('hidden');
+        document.getElementById('content-evaluasi').classList.add('hidden');
+
+        // Reset all tab button styles
+        const tabs = ['tujuan', 'materi', 'evaluasi'];
+        tabs.forEach(t => {
+            const btn = document.getElementById(`tab-${t}`);
+            btn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-white hover:bg-slate-800/50";
+        });
+
+        // Show selected tab content and highlight button
+        document.getElementById(`content-${tabName}`).classList.remove('hidden');
+        const activeBtn = document.getElementById(`tab-${tabName}`);
+        activeBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10";
+    }
+
+    function selectMateri(key) {
+        currentMateri = key;
+        
+        // Reset sub-button styling
+        const mKeys = ['joglo', 'gadang', 'tongkonan'];
+        mKeys.forEach(k => {
+            const btn = document.getElementById(`mbtn-${k}`);
+            btn.className = "py-2 px-2 bg-slate-950/40 text-slate-300 text-xs font-semibold rounded-xl transition duration-200 border border-slate-800 hover:border-slate-700";
+        });
+
+        // Activate clicked button
+        const activeBtn = document.getElementById(`mbtn-${key}`);
+        activeBtn.className = "py-2 px-2 bg-amber-500 text-slate-950 text-xs font-semibold rounded-xl transition duration-200 border border-transparent shadow-sm";
+
+        // Draw data to DOM
+        const data = materiData[key];
+        const display = document.getElementById('materi-display');
+        display.innerHTML = `
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h4 class="text-amber-400 font-extrabold text-xs tracking-wide uppercase">${data.title}</h4>
+                <span class="text-[9px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-semibold">${data.origin}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mt-2">${data.desc}</p>
+            <div class="bg-amber-950/20 border border-amber-500/10 p-3 rounded-xl mt-2.5">
+                <p class="text-[11px] text-amber-300/90 leading-relaxed"><i class="fa-solid fa-seedling text-amber-400 mr-1.5"></i>${data.highlight}</p>
+            </div>
+        `;
+    }
+
+    function loadQuestion() {
+        const q = questions[currentQuestionIdx];
+        
+        // Set indicator & progress bar
+        document.getElementById('quiz-num-indicator').innerText = currentQuestionIdx + 1;
+        document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / questions.length) * 100}%`;
+        
+        // Question Text
+        document.getElementById('question-text').innerText = q.text;
+
+        // Populate options with radio lists
+        const optContainer = document.getElementById('options-container');
+        optContainer.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const isSelected = userAnswers[currentQuestionIdx] === idx;
+            
+            // Build visual option buttons
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `w-full text-left p-3 rounded-xl border text-xs transition duration-200 flex items-center justify-between ${
+                isSelected 
+                ? 'bg-amber-500/10 border-amber-500 text-amber-300 font-semibold' 
+                : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 text-slate-300'
+            }`;
+            btn.onclick = () => selectOption(idx);
+            
+            btn.innerHTML = `
+                <span>${opt}</span>
+                <div class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ml-3 ${
+                    isSelected ? 'border-amber-500 bg-amber-500' : 'border-slate-700'
+                }">
+                    ${isSelected ? '<i class="fa-solid fa-check text-slate-950 text-[10px] font-bold"></i>' : ''}
+                </div>
+            `;
+            optContainer.appendChild(btn);
+        });
+
+        // Set Navigation Buttons
+        document.getElementById('btn-prev').disabled = currentQuestionIdx === 0;
+        
+        const nextBtn = document.getElementById('btn-next');
+        if (currentQuestionIdx === questions.length - 1) {
+            nextBtn.innerHTML = `Selesai Evaluasi <i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+            nextBtn.className = "px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-xl flex items-center gap-1.5 transition shadow-lg shadow-emerald-500/10";
+        } else {
+            nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+            nextBtn.className = "px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl flex items-center gap-1.5 transition shadow-lg shadow-amber-500/10";
+        }
+    }
+
+    // Handle Option Selection
+    function selectOption(idx) {
+        userAnswers[currentQuestionIdx] = idx;
+        loadQuestion();
+    }
+
+    // Go to Previous Question
+    function prevQuestion() {
+        if (currentQuestionIdx > 0) {
+            currentQuestionIdx--;
+            loadQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        // Warning if not selected yet
+        if (userAnswers[currentQuestionIdx] === -1) {
+            // Simulated inline message box inside UI rather than alert
+            const banner = document.createElement('div');
+            banner.className = "fixed top-20 left-1/4 transform -translate-x-1/2 bg-rose-500 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl z-50 flex items-center gap-2 animate-bounce border border-rose-400";
+            banner.innerHTML = `<i class="fa-solid fa-circle-exclamation text-slate-950"></i> Silakan pilih salah satu jawaban terlebih dahulu!`;
+            document.body.appendChild(banner);
+            setTimeout(() => banner.remove(), 2500);
+            return;
+        }
+
+        if (currentQuestionIdx < questions.length - 1) {
+            currentQuestionIdx++;
+            loadQuestion();
+        } else {
+            // End of quiz, show scoreboard dashboard
+            showQuizResults();
+        }
+    }
+
+    // Calculate score & update DOM
+    function showQuizResults() {
+        let correctCount = 0;
+        questions.forEach((q, idx) => {
+            if (userAnswers[idx] === q.correct) {
+                correctCount++;
+            }
+        });
+
+        const score = Math.round((correctCount / questions.length) * 100);
+        
+        // Hide questioning interfaces
+        document.getElementById('question-card').classList.add('hidden');
+        document.getElementById('btn-prev').classList.add('hidden');
+        document.getElementById('btn-next').classList.add('hidden');
+        
+        // Show Results container
+        const resultBoard = document.getElementById('quiz-result-board');
+        resultBoard.classList.remove('hidden');
+        
+        document.getElementById('final-score').innerText = `${score} / 100`;
+
+        // Generate personalized educational remarks
+        let feedback = "";
+        if (score === 100) {
+            feedback = "Sempurna! Anda luar biasa hebat! Seluruh pemahaman arsitektur struktur kebudayaan Nusantara telah Anda kuasai dengan cemerlang.";
+        } else if (score >= 70) {
+            feedback = "Kerja bagus! Anda menunjukkan pemahaman yang sangat kuat mengenai kearifan lokal rumah adat Nusantara Fase E.";
+        } else {
+            feedback = "Jangan menyerah! Gunakan peninjau visual 3D di sebelah kanan kembali untuk mendalami pola konstruksi tiang, lalu ulangi kuis ini.";
+        }
+        document.getElementById('score-feedback').innerText = feedback;
+    }
+
+    // Reset Quiz state
+    function resetQuiz() {
+        currentQuestionIdx = 0;
+        userAnswers = new Array(questions.length).fill(-1);
+        
+        document.getElementById('quiz-result-board').classList.add('hidden');
+        document.getElementById('question-card').classList.remove('hidden');
+        document.getElementById('btn-prev').classList.remove('hidden');
+        document.getElementById('btn-next').classList.remove('hidden');
+        
+        loadQuestion();
+    }
+</script>
+</body>
+</html>
